@@ -1,0 +1,18 @@
+import SplitDecoupling
+
+/-! Axiom audit for all flagship theorems of Pillar 11 (`SplitDecoupling`). -/
+
+#print axioms SplitDecoupling.ImprovedCharge.charge_bound_34_5
+#print axioms SplitDecoupling.ImprovedCharge.charge_slope_34_5_is_sharp
+#print axioms SplitDecoupling.ImprovedCharge.charge_coeff_2_is_sharp
+#print axioms SplitDecoupling.ImprovedCharge.first_shell_bound
+#print axioms SplitDecoupling.ImprovedCharge.dyadic_split_telescoping_34_5
+#print axioms SplitDecoupling.ImprovedCharge.b_le_1_sharpness_countermodel
+#print axioms SplitDecoupling.DecouplingQuartet.is3APFreeMask_iff
+#print axioms SplitDecoupling.DecouplingQuartet.triangular_weight_decoupling_n9
+#print axioms SplitDecoupling.DecouplingQuartet.k9_N17_unique_max
+#print axioms SplitDecoupling.DecouplingQuartet.is9APFree26B_iff
+#print axioms SplitDecoupling.DecouplingQuartet.prefix_poisoning_k9_17_to_26
+#print axioms SplitDecoupling.DecouplingQuartet.submultiplicativity_and_lp_nonmonotonicity
+#print axioms SplitDecoupling.DecouplingQuartet.strong_doubling_ramp_and_curvature
+#print axioms SplitDecoupling.DecouplingQuartet.r3_small_exact_and_curvature

@@ -1,0 +1,26 @@
+'SplitDecoupling.ImprovedCharge.charge_bound_34_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitDecoupling.ImprovedCharge.charge_slope_34_5_is_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitDecoupling.ImprovedCharge.charge_coeff_2_is_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitDecoupling.ImprovedCharge.first_shell_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitDecoupling.ImprovedCharge.dyadic_split_telescoping_34_5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SplitDecoupling.ImprovedCharge.b_le_1_sharpness_countermodel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SplitDecoupling.DecouplingQuartet.is3APFreeMask_iff' depends on axioms: [propext, Quot.sound]
+'SplitDecoupling.DecouplingQuartet.triangular_weight_decoupling_n9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SplitDecoupling.DecouplingQuartet.k9_N17_unique_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitDecoupling.DecouplingQuartet.is9APFree26B_iff' depends on axioms: [propext, Quot.sound]
+'SplitDecoupling.DecouplingQuartet.prefix_poisoning_k9_17_to_26' depends on axioms: [propext, Quot.sound]
+'SplitDecoupling.DecouplingQuartet.submultiplicativity_and_lp_nonmonotonicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SplitDecoupling.DecouplingQuartet.strong_doubling_ramp_and_curvature' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SplitDecoupling.DecouplingQuartet.r3_small_exact_and_curvature' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

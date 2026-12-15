@@ -1,0 +1,37 @@
+=== MULTI-KERNEL VERIFICATION RECEIPT: SplitDecoupling ===
+Package: L:\Erdos 142\04_Research_Campaigns\10_HighStrangeness_Frontier\11_dyadic_split_slope_and_decoupling
+Toolchain: Lean 4.35.0 (C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin)
+[PASS] VerifyAxioms (-DwarningAsError=true): exit=0 (0.86s)
+'SplitDecoupling.ImprovedCharge.charge_bound_34_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitDecoupling.ImprovedCharge.charge_slope_34_5_is_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitDecoupling.ImprovedCharge.charge_coeff_2_is_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitDecoupling.ImprovedCharge.first_shell_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitDecoupling.ImprovedCharge.dyadic_split_telescoping_34_5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SplitDecoupling.ImprovedCharge.b_le_1_sharpness_countermodel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SplitDecoupling.DecouplingQuartet.is3APFreeMask_iff' depends on axioms: [propext, Quot.sound]
+'SplitDecoupling.DecouplingQuartet.triangular_weight_decoupling_n9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SplitDecoupling.DecouplingQuartet.k9_N17_unique_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitDecoupling.DecouplingQuartet.is9APFree26B_iff' depends on axioms: [propext, Quot.sound]
+'SplitDecoupling.DecouplingQuartet.prefix_poisoning_k9_17_to_26' depends on axioms: [propext, Quot.sound]
+'SplitDecoupling.DecouplingQuartet.submultiplicativity_and_lp_nonmonotonicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SplitDecoupling.DecouplingQuartet.strong_doubling_ramp_and_curvature' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SplitDecoupling.DecouplingQuartet.r3_small_exact_and_curvature' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[PASS] Palomar lean/Solution.lean (-DwarningAsError=true): exit=0 (0.89s)
+[PASS] leanchecker --fresh SplitDecoupling: exit=0 (53.88s)
+[PASS] leanexport (20,941,034 B in 1.67s) -> nanoda_bin 0.4.19 (Rust kernel, permitted=['propext', 'Classical.choice', 'Quot.sound']): exit=0 (9.84s)
+       nanoda output: Checked 4557 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+[PASS] Live negative tamper test: REJECTED as expected (exit=1, 1.04s): _tamper_audit_tmp.lean:3:2: error: Tactic `decide` proved that the proposition

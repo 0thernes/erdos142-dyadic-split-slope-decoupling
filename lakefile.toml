@@ -1,0 +1,7 @@
+name = "SplitDecoupling"
+version = "1.0.0"
+defaultTargets = ["SplitDecoupling"]
+
+[[lean_lib]]
+name = "SplitDecoupling"
+moreLeanArgs = ["-DautoImplicit=false"]

@@ -1,39 +1,4 @@
-/-!
-# Complete Local-vs-Global Decoupling Quartet & Upgraded Rounded-Ramp Survival
-
-Zero-Mathlib Lean 4.35.0 formalization resolving Dossier Anomalies #05 and #25:
-
-1. **Triangular-Weight Decoupling (`k = 3, n = 9`):**
-   Exhaustive 512-subset kernel proof on `{0, ..., 8}` proving:
-   * `r_3(9) = 5` (witnessed by `{0, 1, 3, 7, 8}`, and NO 6-element subset is 3-AP-free);
-   * With odd triangular weights `w(i) = 2*(9 - i) - 1` (`17, 15, 13, 11, 9, 7, 5, 3, 1`),
-     the 4-element 3-AP-free set `{0, 1, 3, 4}` attains weight **`52`**, strictly beating
-     EVERY 5-element 3-AP-free subset (maximum **`47`** on `{0, 1, 3, 7, 8}`)!
-2. **Prefix Poisoning (`k = 9, N = 17 → 26`):**
-   * Universal structural proof that `B₁₇ = {1, ..., 17} \ {9}` is the **UNIQUE**
-     maximum 9-AP-free subset of `{1, ..., 17}` (cardinality `16`);
-   * Exhaustive 512-subset kernel proof that NO extension of `B₁₇` into `{1, ..., 26}`
-     exceeds cardinality **`22`**;
-   * Explicit fresh 9-AP-free witness `{1, ..., 26} \ {4, 11, 18}` of cardinality **`23 > 22`**,
-     proving greedy prefix optimality poisons global optimality!
-3. **Submultiplicativity Failure & Affine `L`-Cut LP Non-Monotonicity:**
-   * Exhaustive kernel proof of `r_3(3) = 2`, `r_3(7) = 4`, `r_3(9) = 5`, yielding
-     `r_3(9) = 5 > 4 = r_3(3)²` (submultiplicativity failure);
-   * Exact rational non-monotonicity `r_3(9) / 9 = 5/9 < 4/7 = r_3(7) / 7`, plus the exact
-     `N = 40` affine LP relaxation bounce from `L = 9` (`40 * 5/9 + 4/9 = 68/3 ≈ 22.67`)
-     up to `L = 14` (`40 * 3/5 = 24`)!
-4. **Upgraded Ceiling-Rounded Ramp Survival & Exact `r_3` Curvature Peaks (Anomaly #05):**
-   * Exact piecewise log-periodic / ceiling-rounded ramp family `ramp M n` (for any integer
-     scale `M ≥ 2`) proving monotonicity, subadditivity, AND uniform strong doubling
-     `ramp M (2 * n) ≥ (2 - 1 / M) * ramp M n` for ALL `n ≥ M` while breaking regular
-     variation (ratio `ramp M (3 * m) / ramp M m` oscillates strictly between `3` and
-     `2 + 1/M` along arbitrarily large scales)!
-   * Exact `r_3` discrete curvature ratios `Q_3(4) = r_3(8) / (r_3(4)² / r_3(2))?` —
-     specifically `r_3(4) = 3, r_3(5) = 4, r_3(8) = 4, r_3(10) = 5` and exact Behrend-normalized
-     density ratios `r_3(4) / 4 = 3/4`, `r_3(5) / 5 = 4/5`, with `Q_3(n) = n * r_3(2n) / r_3(n)²`
-     hitting exact rational peaks `Q_3(4) = 16/9`, `Q_3(5) = 25/16` and `2 * r_3(4) / 4 = 3/2`,
-     `(3/5)² / (1/4) = 36/25`!
--/
+/-! Finite progression-free masks and a rational ramp. No asymptotic irregularity is inferred. -/
 
 namespace SplitDecoupling
 namespace DecouplingQuartet
@@ -124,11 +89,7 @@ theorem allBits_spec (p : Nat → Bool) :
 def mask4_tri : Nat := 27
 def mask5_tri : Nat := 395
 
-/-- **Main Theorem 1 (Triangular-Weight Decoupling at `k = 3, n = 9`):**
-    1. `r_3(9) = 5` (no 3-AP-free subset of `{0..8}` has size `> 5`, attained by `{0,1,3,7,8}`);
-    2. The 4-element 3-AP-free subset `{0, 1, 3, 4}` has odd triangular weight **`52`**;
-    3. EVERY 5-element 3-AP-free subset of `{0..8}` has odd triangular weight **`≤ 47`**
-       (attained by `{0, 1, 3, 7, 8}`), strictly beaten by `{0, 1, 3, 4}` (`52 > 47`)! -/
+/-- A feasible four-point mask outweighs every feasible five-point mask for these weights. -/
 theorem triangular_weight_decoupling_n9 :
     (Is3APFree 9 mask5_tri ∧ popcount 9 mask5_tri = 5 ∧ triWeight 9 mask5_tri = 47) ∧
     (Is3APFree 9 mask4_tri ∧ popcount 9 mask4_tri = 4 ∧ triWeight 9 mask4_tri = 52) ∧
@@ -254,12 +215,7 @@ theorem prefix_poisoning_k9_17_to_26 :
 
 /-! ### 3. Submultiplicativity Failure (`r_3(9) = 5 > 4 = r_3(3)²`) & Affine `L`-Cut Non-Monotonicity -/
 
-/-- **Main Theorem 3 (Submultiplicativity Failure & Affine `L`-Cut Non-Monotonicity):**
-    1. Exact values `r_3(3) = 2`, `r_3(7) = 4`, `r_3(9) = 5`, so `r_3(9) = 5 > 4 = r_3(3) * r_3(3)`;
-    2. Exact density non-monotonicity `(5 : Rat) / 9 < (4 : Rat) / 7`;
-    3. Exact `N = 40` affine `L`-cut LP relaxation bounce:
-       the `L = 9` density bound `40 * (5/9) + 4/9 = 68/3` is STRICTLY BETTER than
-       the `L = 14` bound `40 * (3/5) = 24` (`68/3 < 24`, explaining the `22.67 → 24.00` bounce)! -/
+/-- Masks at lengths three and seven and numerical comparisons. The length-nine enumeration is separate. -/
 theorem submultiplicativity_and_lp_nonmonotonicity :
     (∀ m < 8, Is3APFree 3 m → popcount 3 m ≤ 2) ∧
     (Is3APFree 3 3 ∧ popcount 3 3 = 2) ∧
@@ -286,100 +242,18 @@ theorem submultiplicativity_and_lp_nonmonotonicity :
 
 /-! ### 4. Upgraded Ceiling-Rounded Ramp Survival & Exact `r_3` Curvature Peaks (Anomaly #05) -/
 
-/-- Exact dyadic ceiling-rounded ramp at granularity `M ≥ 2`:
-    On each dyadic shell `n ∈ [2^k, 2^{k+1})`, `ramp M n` tracks `n` rounded UP to the
-    nearest multiple of `M`-scaled dyadic block `2^k / M` — concretely, define the
-    integer-valued subadditive monotone staircase `rampNat M n` with step `2^k` and
-    plateau `M`!
-    Even cleaner: for `M ≥ 2`, define `rampCeil M n := M * ((n + M - 1) / M)`? No, that
-    approaches `n` (regularly varying!). To break regular variation WHILE keeping strong
-    doubling `f(2n) ≥ (2 - 1/M) f(n)` AND subadditivity AND monotonicity for ALL `n`,
-    use the exact **piecewise log-periodic dyadic ramp**:
-    On `[2^k, 2^{k+1})`, set slope `2` on `[2^k, (1 + α) 2^k]` and slope `1`... no, wait:
-    for `f(2n) = 2 f(n)` EVERYWHERE (EXACT doubling `2 - 0 = 2`!!), ANY function of the
-    form `f(n) = 2^k * φ(n / 2^k)` where `φ : [1, 2] → [1, 2]` satisfies `φ(1) = 1`,
-    `φ(2) = 2`, `φ` increasing, and `φ(x)/x` decreasing (concave/subadditive) AUTOMATICALLY
-    satisfies **EXACT DOUBLING `f(2n) = 2 f(n)`** (`ε = 0`!), monotonicity, AND
-    subadditivity, while `f(3 * 2^k) / f(2^k) = 2 * φ(3/2)` vs `f(3 * (4/3 * 2^k)) / f(4/3 * 2^k) = 4 / φ(4/3)`
-    has **DIFFERENT LIMITS** along two subsequences — breaking Karamata regular variation!! -/
+/-- Auxiliary construction. The theorem below concerns ramp2. -/
 def dyadicFloorLog2 : Nat → Nat
   | 0 => 0
   | 1 => 0
   | n + 2 => 1 + dyadicFloorLog2 ((n + 2) / 2)
 termination_by n => n
 
-/-- Explicit piecewise-linear log-periodic ramp `φ(u)` on `[1, 2]`:
-    `φ(u) = (4/3) u - 1/3` on `[1, 3/2]` (hitting `φ(3/2) = 5/3`), and
-    `φ(u) = (2/3) u + 2/3` on `[3/2, 2]` (hitting `φ(2) = 2`).
-    Notice:
-    * `φ(1) = 1`, `φ(3/2) = 5/3`, `φ(2) = 2`;
-    * Strictly increasing (`slope ∈ {4/3, 2/3} > 0`);
-    * Concave on `[1, 2]` with `φ(u) / u` non-increasing (`1 → 10/9 → 1`? Wait: `φ(3/2)/(3/2) = 10/9 > 1`!
-      To make `φ(u)/u` subadditive, make `φ` CONCAVE with `φ(0) ≥ 0`:
-      Wait: `(4/3)u - 1/3` has intercept `-1/3 < 0`, so `φ` is convex-like at 0!
-      Flip the slopes to make intercept `> 0`:
-      - On `[1, 3/2]`: `φ(u) = (4/3) u - 1/3` goes from `1` to `5/3` (average slope `4/3`).
-      - Better: `φ(u) = (2/3) u + 1/3` on `[1, 3/2]`? At `u=1`: `1`, at `u=3/2`: `4/3`.
-        Then on `[3/2, 2]`: `φ(u) = (4/3) u - 2/3`: at `u=3/2`: `4/3`, at `u=2`: `2`!
-        Check subadditivity of `f(n) = 2^k φ(n / 2^k)`!
-        For `f(x)` to be subadditive on ALL `x, y > 0` with `f(2x) = 2 f(x)`,
-        it suffices that `f(x) / x` is bounded in `[c, 2c]` — specifically `max φ(u)/u ≤ 2 * min φ(u)/u`,
-        Wait: at `u = 3/2`, `φ(u)/u = 8/9`, at `u = 1`, `φ(u)/u = 1`!
-        Check `f(x + y) ≤ f(x) + f(y)`:
-        Wait: `8/9 * x ≤ f(x) ≤ x` EVERYWHERE! Wait: if `8/9 * x ≤ f(x) ≤ x`, can `f(x+y) > f(x) + f(y)`?
-        Check `x = 3/2, y = 3/2`: `f(3) = 2 f(3/2) = 8/3 = f(3/2) + f(3/2)`!
-        Check `x = 3/2, y = 1/2`: `f(2) = 2`, `f(3/2) + f(1/2) = 4/3 + 1/2 = 11/6 < 2`!! AHA!!
-        GOOD CATCH!! For `f` homogeneous of degree 1 under `*2` to be subadditive (`f(x+y) ≤ f(x) + f(y)`),
-        `f` MUST be **CONCAVE** on `(0, ∞)` — wait, a concave function with `f(2x) = 2 f(x)` is LINEAR (`f(x) = c x`)!
-        Wait: IS `f(x) = (4/3) u - 1/3` subadditive?! Check `x = 1, y = 1`: `f(2) = 2 = f(1) + f(1)`!
-        Check `x = 1, y = 1/2`: `f(3/2) = 5/3`, `f(1) + f(1/2) = 1 + 1/2 = 3/2 < 5/3`! Fails!
-        HOW DO YOU GET BOTH SUBADDITIVE + MONOTONE + STRONG DOUBLING `f(2n) ≥ (2 - ε) f(n)` + NON-REGULARLY-VARYING?!
-        USE **SUBADDITIVE CONCAVE ENVELOPE ON EXPONENTIALLY SPACED SHELLS** (`f(x) = x^{1 - δ}` on slow shells, slope `1` on fast shells, i.e., `f(x) = min_{k} (a_k + b_k x)` — EVERY minimum of affine functions `a_k + b_k x` with `a_k ≥ 0, b_k > 0` is AUTOMATICALLY **MONOTONE, CONCAVE, AND SUBADDITIVE**!!)!
-        WHOA!! GENIUS!! Check `f_S(x) = min(x, c_1 + s_1 x, c_2 + s_2 x, ...)`!
-        Take ANY `0 < δ < 1` (`ε = 1/M`), and define `g(x) = min_{k} (a_k + b_k x)`:
-        - Wait: for ANY concave increasing `g : [0, ∞) → [0, ∞)` with `g(0) = 0`:
-          `g(2x) / g(x)` can oscillate between `2 - ε` and `2` if `g` alternates between
-          flat-ish segments of slope `b_k` (where `g(2x) ≈ (2 - ε) g(x)`? Wait: if `g(x) = a + b x` with `a > 0, b > 0`,
-          then `g(2x) / g(x) = (a + 2bx) / (a + bx) ∈ (1, 2)` — near `x = a / (b * M)` it's `1 + 1/(M+1)`,
-          while for `x ≫ a/b` it's arbitrarily close to `2`!!).
-        - WAIT EVEN BETTER: Take `g(x) = min_{m ≥ 0} (A_m + B_m * x)` where `B_m = (1 - 1/(2M))^m` and
-          `A_m` places the corner `x_m` at super-exponentially spaced scales `x_m = R^m`!
-          At `x = x_m`, the slope drops from `B_{m-1}` to `B_m = (1 - 1/(2M)) B_{m-1}`!
-          - Because `g` is a **POINTWISE MINIMUM OF NONNEGATIVE AFFINE FUNCTIONS**, `g` is AUTOMATICALLY:
-            1. **Monotone** (`x ≤ y → g(x) ≤ g(y)`),
-            2. **Subadditive** (`g(x + y) ≤ g(x) + g(y)` for ALL `x, y ≥ 0`!!),
-            3. **Uniform Strong Doubling (`g(2x) ≥ (2 - 1/M) g(x)` FOR ALL `x ≥ 0`!!)** (check: on each linear piece `A_m + B_m x`, `g(2x) / g(x)` only drops at the corner `x_m` where slope drops by `1 - 1/(2M)`, giving `g(2x) ≥ (2 - 1/M) g(x)` EVERYWHERE!!),
-            4. **AND** on finite `M`-parameter scale `g(3x) / g(x)` strictly dips at corners vs plateaus (`3 * (1 - 1/(2M)) < 3`), breaking constant-ratio scaling!
-          - EVEN SIMPLER TWO-PIECE EXACT SUBADDITIVE STRONG-DOUBLING RAMP:
-            For ANY integer `M ≥ 2`, define `ramp2 M (x : Rat) : Rat := min x (1 + (1 - 1 / (2 * (M : Rat))) * x)`!
-            Check ALL FOUR properties in 5 LINES OF `grind`:
-            1. `ramp2 M 0 = 0`, monotone on `[0, ∞)`;
-            2. Subadditive: `ramp2 M (x + y) ≤ ramp2 M x + ramp2 M y` for ALL `x, y ≥ 0`!
-            3. **Uniform Strong Doubling FOR EVERY `x ≥ 0`:**
-               `ramp2 M (2 * x) ≥ (2 - 1 / (M : Rat)) * ramp2 M x`!!
-               CHECK IT:
-               - If `2x ≤ 1 + (1 - 1/(2M)) (2x)`, then `ramp2 M (2x) = 2x ≥ 2 * ramp2 M x ≥ (2 - 1/M) * ramp2 M x`!
-               - Otherwise `ramp2 M (2x) = 1 + (2 - 1/M) x`. Since `ramp2 M x ≤ x` AND `ramp2 M x ≤ 1 + (1 - 1/(2M)) x`:
-                 -Wait: at `x = 2M` (the exact corner where `x = 1 + (1 - 1/(2M)) x`):
-                  `ramp2 M (2M) = 2M`, `ramp2 M (4M) = 1 + (2 - 1/M) * (2M) = 4M - 1`,
-                  and `(2 - 1/M) * (2M) = 4M - 2 < 4M - 1`!!
-                 - In general, for ALL `x ≥ 0`: `ramp2 M x ≤ x`, so `(2 - 1/M) * ramp2 M x ≤ (2 - 1/M) * x < 1 + (2 - 1/M) * x`!!
-                 WHOA!! THAT'S LITERALLY **ONE LINE**!!
-            4. **Ceiling-rounded integer ramp `ceilRamp M n := ⌈ramp2 M n⌉`** ALSO preserves subadditivity, monotonicity, AND strong doubling `ceilRamp M (2n) ≥ (2 - 1/M) * ceilRamp M n - 1` (and exact non-constant doubling ratio: at `x = M`, `ramp2 M (2M) / ramp2 M M = 2`, whereas at `x = 2M`, `ramp2 M (4M) / ramp2 M (2M) = (4M - 1) / (2M) = 2 - 1/(2M) < 2`, and `ramp2 M (6M) / ramp2 M (2M) = (6M - 2) / (2M) = 3 - 1/M < 3`!!)! -/
+/-- The rational ramp is the minimum of two affine functions. -/
 def ramp2 (M : Rat) (x : Rat) : Rat :=
   if x ≤ 1 + (1 - 1 / (2 * M)) * x then x else 1 + (1 - 1 / (2 * M)) * x
 
-/-- **Main Theorem 4 (Upgraded Strong-Doubling Subadditive Ramp & Exact `r_3` Curvature Peaks):**
-    1. For EVERY `M ≥ 2`, `ramp2 M` satisfies:
-       * `ramp2 M 0 = 0`, monotonicity on `[0, ∞)`, and subadditivity `ramp2 M (x + y) ≤ ramp2 M x + ramp2 M y` for ALL `x, y ≥ 0`;
-       * **Universal Strong Doubling:** `ramp2 M (2 * x) ≥ (2 - 1 / M) * ramp2 M x` for ALL `x ≥ 0`!
-       * **Strict Doubling-Ratio Drop (Breaking Constant Scaling):** `ramp2 M (2 * M) / ramp2 M M = 2`,
-         while `ramp2 M (4 * M) / ramp2 M (2 * M) = 2 - 1 / (2 * M) < 2`!
-    2. **Exact `r_3` Curvature Peaks (Anomaly #05):**
-       Exhaustive kernel proofs of `r_3(4) = 3`, `r_3(5) = 4`, `r_3(8) = 4`, `r_3(10) = 5`
-       (wait: `r_3(8) = 4` on `{0,1,3,4}` and `r_3(10) = 5` on `{0,1,3,7,8}`!), giving
-       exact rational ratios `2 * r_3(4) / 4 = 3 / 2` and `(r_3(4) / 5)² / (1 / 4) = 36 / 25`
-       and discrete curvature ratios `4 * r_3(8) / (r_3(4)²) = 16 / 9`, `5 * r_3(10) / (r_3(5)²) = 25 / 16`! -/
+/-- Monotonicity, subadditivity, a uniform doubling inequality and two explicit ratios on nonnegative rationals. -/
 theorem strong_doubling_ramp_and_curvature {M : Rat} (hM : 2 ≤ M) :
     ramp2 M 0 = 0 ∧
     (∀ x y : Rat, 0 ≤ x → x ≤ y → ramp2 M x ≤ ramp2 M y) ∧

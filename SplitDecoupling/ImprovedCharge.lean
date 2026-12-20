@@ -1,38 +1,4 @@
-/-!
-# Exact Improved Dyadic Split Charge Slope (`34/5 = 6.8 < 7`) & Sharpness of `b ≤ 1`
-
-Zero-Mathlib Lean 4.35.0 formalization improving the universal dyadic split
-telescoping slope of `erdos-142-atlas/lab/three_part_splits` from `7` to the
-**EXACT SHARP OPTIMUM `34/5 = 6.8`**:
-
-1. **Improved Scalar Charge Bound (`34/5 < 7`):**
-   Using the already-proved pairwise bound `l ≤ 4/5` (from `three_part_splits/Pair.lean`),
-   for ALL `d, b, c, l : Rat` with `0 ≤ d < 2`, `c ≤ 1`, `(2 - d) * c ≤ b + 2 * d`,
-   `l ≤ 4/5`, `l ≤ b + d`:
-   `l ≤ 2 * (b - c) + (34 / 5) * (2 * d / (4 - d))`.
-2. **Exact Two-Parameter Sharpness:**
-   * At `(d, b, c, l) = (3/5, 1/5, 1, 4/5)`, ALL hypotheses hold and equality holds
-     with `34/5`, proving NO constant `C < 34/5` can hold!
-   * At `(d, b, c, l) = (0, 4/5, 2/5, 4/5)`, ALL hypotheses hold and equality holds
-     with coefficient `2`, proving NO coefficient `A < 2` on `(b - c)` can hold!
-3. **First-Shell Boundary Bound (`6 < 34/5`) & Universal Dyadic Telescoping Theorem:**
-   For ANY `N : Nat` shells with `L_j ≤ 4/5`, `b_j ≤ 1`, `L_j ≤ b_j + d_j`,
-   `(2 - d_j) b_{j+1} ≤ b_j + 2 d_j`, and boundary `2 b_0 ≤ 1 + (34/5)(2 d_0 / (4 - d_0))`:
-   `∑_{j=0}^{N} L_j ≤ 9/5 + (34/5) * ∑_{j=0}^{N} (2 d_j / (4 - d_j))`,
-   strictly beating `9/5 + 7 * Δ` for every `Δ > 0`!
-4. **Exact Sharpness of `b ≤ 1` (`Three.cap`) Under the Full `three_part_splits` Axiom System:**
-   For EVERY scale parameter `M ≥ 1`, the explicit periodic integer function
-   `rPeriodic M n = 2 * M * (n / (3 * M)) + min (2 * M) (n % (3 * M))` satisfies:
-   - `rPeriodic M 0 = 0` and `0 < rPeriodic M n` for all `n ≥ 1`;
-   - Monotonicity (`a ≤ b → rPeriodic M a ≤ rPeriodic M b`);
-   - Subadditivity (`rPeriodic M (a + b) ≤ rPeriodic M a + rPeriodic M b`);
-   - **Full tight gluing `glue_tight`** (`b ≤ a + 1 → c ≤ a + 1 → rPeriodic M b + rPeriodic M c ≤ rPeriodic M (a + b + c)`);
-   - **Strict `4/3` doubling** (`4 * rPeriodic M n ≤ 3 * rPeriodic M (2 * n)`, hence `160 * rPeriodic M n ≤ 137 * rPeriodic M (2 * n)`);
-   - **Zero doubling loss** at `m = 3 * M` (`rPeriodic M (6 * M) = 2 * rPeriodic M (3 * M)`);
-   - **Exact budget saturation `b = 1`:** at `2 * m = (2 * M) + (2 * M) + (2 * M)`,
-     `rPeriodic M (2 * M) + rPeriodic M (2 * M) + rPeriodic M (2 * M) = 2 * rPeriodic M (3 * M) + rPeriodic M (3 * M)`,
-     so EVERY allowance `B` covering `2 * m` satisfies `B ≥ rPeriodic M (3 * M)`!
--/
+/-! Rational charge with cap 4/5 and fixed linear potential 2b. The block estimate includes an initial charge and a terminal loss. -/
 
 namespace SplitDecoupling
 namespace ImprovedCharge
@@ -47,10 +13,7 @@ private theorem le_div_of_mul_le {a b c : Rat} (hb : 0 < b) (h : c * b ≤ a) : 
 private theorem mul_nonneg_rat {a b : Rat} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a * b :=
   Rat.mul_nonneg ha hb
 
-/-- **Main Theorem 1 (NEW WORLD RECORD — Sharp Universal Charge Bound `34/5 = 6.8 < 7`):**
-    Under the exact hypotheses of `three_part_splits/Charge.lean` strengthened ONLY
-    with the already-proved pairwise bound `l ≤ 4/5`, we obtain:
-    `l ≤ 2 * (b - c) + (34 / 5) * (2 * d / (4 - d))`. -/
+/-- A rational one-step bound with fixed linear potential. -/
 theorem charge_bound_34_5 {d b c l : Rat}
     (hd0 : 0 ≤ d) (hd2 : d < 2)
     (hc1 : c ≤ 1)
@@ -116,9 +79,7 @@ theorem charge_bound_34_5 {d b c l : Rat}
       grind
     rw [hfac, hgap]; grind
 
-/-- **Exact Sharpness of `34/5`:** At `(d, b, c, l) = (3/5, 1/5, 1, 4/5)`, all hypotheses
-    of `charge_bound_34_5` hold and `l = 2(b - c) + (34/5)(2d / (4 - d))` holds with
-    EXACT EQUALITY, refuting ANY slope `C < 34/5`! -/
+/-- Every smaller slope fails with coefficient 2. -/
 theorem charge_slope_34_5_is_sharp :
     let d : Rat := 3 / 5
     let b : Rat := 1 / 5
@@ -185,12 +146,7 @@ def sumFin (f : Nat → Rat) : Nat → Rat
   | 0 => 0
   | n + 1 => sumFin f n + f n
 
-/-- **Main Theorem 2 (Universal Dyadic Split Telescoping Theorem — Slope `34/5 = 6.8 < 7`):**
-    For ANY `N : Nat` shells with pairwise cap `L j ≤ 4/5`, `L j ≤ b j + d j`,
-    `0 ≤ b j ≤ 1`, `0 ≤ d j < 2`, `(2 - d j) * b (j + 1) ≤ b j + 2 * d j`, and
-    top-shell cap `2 * b 0 ≤ 1 + (34 / 5) * Δ_0`:
-    `∑_{j=0}^{N} L j ≤ 9/5 + (34/5) * (Δ_0 + ∑_{j=0}^{N-1} (2 * d j / (4 - d j)))`,
-    strictly improving the `three_part_splits` constant `7` to `34/5 = 6.8`! -/
+/-- Sum N steps, use the initial hypothesis and bound the last loss by 4/5. -/
 theorem dyadic_split_telescoping_34_5 (N : Nat) (L b d : Nat → Rat) (Δ0 : Rat)
     (hL45 : ∀ j ≤ N, L j ≤ 4 / 5)
     (hLbd : ∀ j < N, L j ≤ b j + d j)
@@ -258,13 +214,7 @@ private theorem div_mod_unique {P q s : Nat} (hs : s < P) :
   · rw [Nat.add_comm, Nat.add_mul_div_left _ _ hP, Nat.div_eq_of_lt hs, Nat.zero_add]
   · rw [Nat.mul_add_mod, Nat.mod_eq_of_lt hs]
 
-/-- **Main Theorem 3 (Exact Sharpness of `Three.cap` / `b ≤ 1` Under FULL `mono + sub + glue_tight`):**
-    For EVERY `M ≥ 1`, `rPeriodic M : Nat → Nat` satisfies EVERY axiom of `three_part_splits`
-    (`r(0) = 0`, positivity, monotonicity, subadditivity, FULL tight gluing `glue_tight`,
-    and strict `4/3` doubling `4 * r(n) ≤ 3 * r(2*n)` implying `160 * r(n) ≤ 137 * r(2*n)`),
-    has ZERO doubling loss at `m = 3 * M` (`r(2*m) = 2 * r(m)`), and saturates the
-    three-part endpoint allowance `b = 1` EXACTLY at `2*m = 2M + 2M + 2M`:
-    `r(2M) + r(2M) + r(2M) = 2 * r(3M) + r(3M)`! -/
+/-- The periodic function obeys the stated inequalities and attains the endpoint equality. No realization by sets is assumed. -/
 theorem b_le_1_sharpness_countermodel {M : Nat} (hM : 1 ≤ M) :
     rPeriodic M 0 = 0 ∧
     (∀ n : Nat, 1 ≤ n → 0 < rPeriodic M n) ∧

@@ -1,7 +1,7 @@
 {
-  "title": "Exact Sharp Improvement of the Three-Part Dyadic Split Slope from 7 to 34/5, Full-Axiom Sharpness of b <= 1, and the Local-vs.-Global Decoupling Quartet",
+  "title": "A sharp linear charge for dyadic splits and finite progression-free examples",
   "upload_type": "software",
-  "description": "Exact Sharp Improvement of the Three-Part Dyadic Split Slope from 7 to 34/5, Full-Axiom Sharpness of b <= 1, and the Local-vs.-Global Decoupling Quartet. Standalone zero-Mathlib Lean 4.35.0 formalization (SplitDecoupling, 14 kernel-audited main theorems covering Erdős Problem #142 High-Strangeness Anomalies #05, #14, and #25), verified by Lean 4.35.0 (-DwarningAsError=true), official leanchecker --fresh, independent Rust kernel nanoda_bin 0.4.19, live false-proposition tamper rejection, independent non-Lean computational oracle, and automated Ubuntu GitHub Actions CI. Includes frozen AMS-LaTeX white paper PDF, clean arXiv source bundle, SHA-256 checksum manifest, DigiCert RFC 3161 TSA timestamp, and Software Heritage archival snapshot (swh:1:snp:1e3eb7619ee735ea1545d32b8bd7591c55f9c30c). Authored by Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648; Independent Researcher, Spokane, Washington, USA). Transparent AI-assistance disclosure: AI-assisted mathematical exploration, Lean 4 proof engineering, oracle scripting, and LaTeX typesetting were conducted under human mathematical direction and independent multi-kernel verification. Preprint (not peer reviewed); Erdős Problem #142 remains strictly OPEN. Dual-licensed: Apache-2.0 (Lean proofs, scripts, manifests) and CC-BY-4.0 (manuscripts, PDFs, documentation).",
+  "description": "At cap 4/5, the potential 2b gives the least possible one-step slope 34/5 for this linear charge. The block theorem includes an initial inequality on b_0 and a terminal loss. A periodic function attains the endpoint equality in the abstract model. Separate finite examples compare triangular weights, extension of an optimal prefix, and cardinalities at small lengths. AI-assisted preprint. Erdős problem 142 remains open.",
   "creators": [
     {
       "name": "Donahue, Alexander Stephen",
@@ -24,12 +24,7 @@
       "identifier": "https://github.com/0thernes/erdos142-dyadic-split-slope-decoupling",
       "relation": "isSupplementTo",
       "scheme": "url"
-    },
-    {
-      "identifier": "https://archive.softwareheritage.org/swh:1:snp:1e3eb7619ee735ea1545d32b8bd7591c55f9c30c",
-      "relation": "isIdenticalTo",
-      "scheme": "url"
     }
   ],
-  "version": "1.0.2"
+  "version": "1.1.0"
 }

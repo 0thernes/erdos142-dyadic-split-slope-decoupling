@@ -1,61 +1,26 @@
-# Sharp Dyadic Split Slope (34/5 < 7) & Local-vs.-Global Decoupling Quartet
+# A sharp linear charge for dyadic splits and finite progression-free examples
 
-**Author:** Alexander Stephen Donahue (`0_0@0thernes.art`) — Independent Researcher, Spokane, Washington, USA  
-**ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · **Repository:** [https://github.com/0thernes/erdos142-dyadic-split-slope-decoupling](https://github.com/0thernes/erdos142-dyadic-split-slope-decoupling)  
-**Status:** Preprint (not peer reviewed). Erdős Problem #142 remains **OPEN**.  
-**Toolchain:** Standalone, zero-Mathlib **Lean 4.35.0** (`leanprover/lean4:v4.35.0`).  
-**Scope:** Anomalies #05, #14, and #25 (High-Strangeness Frontier of Erdős Problem #142).
+Alexander Stephen Donahue · [ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · Independent Researcher, Spokane, Washington
 
----
+**Version 1.1.0** · Lean 4.35.0 without Mathlib · AI-assisted preprint, unrefereed. Erdős problem 142 remains open.
 
-## 5-Second Axiom & Verification Audit
+[Paper](dist/Donahue_2026_dyadic_split_slope_decoupling.pdf) · [LaTeX](paper/main.tex) · [Claims and proofs](CLAIMS.md) · [Limitations](LIMITATIONS.md) · [Replication](REPLICATION.md)
 
-Run:
-```bash
-lake build && lake env lean -DwarningAsError=true SplitDecoupling/VerifyAxioms.lean && lake env lean -DwarningAsError=true lean/Solution.lean && lake env leanchecker --fresh SplitDecoupling
-```
+At cap $4/5$, the potential $2b$ gives the least possible one-step slope $34/5$ for this linear charge. The block theorem includes an initial inequality on $b_0$ and a terminal loss. A periodic function attains the endpoint equality in the abstract model. Separate finite examples compare triangular weights, extension of an optimal prefix, and cardinalities at small lengths.
 
-Verbatim `#print axioms` output (`SplitDecoupling/VerifyAxioms.lean`):
-```text
-'SplitDecoupling.ImprovedCharge.charge_bound_34_5' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SplitDecoupling.ImprovedCharge.charge_slope_34_5_is_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SplitDecoupling.ImprovedCharge.charge_coeff_2_is_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SplitDecoupling.ImprovedCharge.first_shell_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SplitDecoupling.ImprovedCharge.dyadic_split_telescoping_34_5' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'SplitDecoupling.ImprovedCharge.b_le_1_sharpness_countermodel' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'SplitDecoupling.DecouplingQuartet.is3APFreeMask_iff' depends on axioms: [propext, Quot.sound]
-'SplitDecoupling.DecouplingQuartet.triangular_weight_decoupling_n9' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'SplitDecoupling.DecouplingQuartet.k9_N17_unique_max' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SplitDecoupling.DecouplingQuartet.is9APFree26B_iff' depends on axioms: [propext, Quot.sound]
-'SplitDecoupling.DecouplingQuartet.prefix_poisoning_k9_17_to_26' depends on axioms: [propext, Quot.sound]
-'SplitDecoupling.DecouplingQuartet.submultiplicativity_and_lp_nonmonotonicity' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'SplitDecoupling.DecouplingQuartet.strong_doubling_ramp_and_curvature' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'SplitDecoupling.DecouplingQuartet.r3_small_exact_and_curvature' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-```
+The [nonlinear companion](https://github.com/0thernes/erdos142-nonlinear-split-sa3) uses a different potential and gives $169/25$ for bounded states. The [smaller-cap study](https://github.com/0thernes/erdos142-universal-cut-split-sa3) uses $31/40$ in place of $4/5$.
 
-See `VERIFICATION_RECEIPT.txt` for verbatim multi-kernel (`lean`, `leanchecker --fresh`, `nanoda_bin` Rust kernel, and live negative tamper test) logs.
+## Verification
 
----
+Run the following in a clean checkout with Lean 4.35.0, Git and Python 3.11 or newer.
 
-## Package Contents
+~~~sh
+lake build
+lake env leanchecker --fresh SplitDecoupling
+python3 -B -O scripts/check_release.py
+python3 -B -O scripts/verify_split_decoupling_oracle.py
+~~~
 
-- **Lean 4.35.0 Library:** `SplitDecoupling.lean` and `SplitDecoupling/*.lean` (zero `sorry`, zero `native_decide`, zero custom axioms)
-- **Palomar v0.4 Targets:** `lean/Challenge.lean`, `lean/Solution.lean`, `formalization.yaml`, `comparator.json`, `STATEMENT_FIDELITY.md`
-- **White Paper:** `paper/main.tex` · Frozen PDF: `dist/Donahue_2026_dyadic_split_slope_decoupling.pdf` · arXiv Tarball: `dist/arxiv_submission.tar.gz`
-- **Build Standard v1.2.0 Metadata:** `CLAIMS.md`, `LIMITATIONS.md`, `REPLICATION.md`, `CITATION.cff`, `LICENSE` (Apache-2.0), `LICENSE-DOCS` (CC-BY-4.0), `VERSION`, `CHANGELOG.md`, `CHECKSUMS.sha256`
+The checker compares 14 library dependency reports with the [recorded output](axioms.txt) and inspects both solution declarations. The [statement template](lean/Challenge.lean) intentionally has two proof holes. The [solution](lean/Solution.lean) imports the library and supplies the proofs. See [statement scope](STATEMENT_FIDELITY.md) before interpreting historical theorem names.
 
-## Licensing
-- Lean 4 code and scripts: **Apache-2.0** (`LICENSE`), Copyright 2026 Alexander Stephen Donahue.
-- Papers and documentation: **CC-BY-4.0** (`LICENSE-DOCS`), Copyright 2026 Alexander Stephen Donahue.
+Code uses [Apache-2.0](LICENSE). Documentation and the manuscript use [CC BY 4.0](LICENSE-DOCS). See [changes](CHANGELOG.md) and [citation](CITATION.cff).

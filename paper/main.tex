@@ -1,252 +1,236 @@
-\documentclass[11pt,reqno]{amsart}
-
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amsthm,amssymb}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{placeins}
-\usepackage{xcolor}
-\usepackage[obeyspaces,spaces]{url}
-\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
-\def\UrlBreaks{\do\_\do\.\do\/\do\-}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Sharp linear charges for dyadic splits and finite progression-free examples},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
 \newcommand{\id}[1]{\nolinkurl{#1}}
-\emergencystretch=2.5em
-
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
-\newtheorem{remark}[theorem]{Remark}
-
-\newcommand{\N}{\mathbb{N}}
-\newcommand{\Z}{\mathbb{Z}}
-\newcommand{\Q}{\mathbb{Q}}
-
-\title[Sharp Dyadic Split Slope $34/5 < 7$ and the Local-vs.-Global Decoupling Quartet]{%
-Exact Sharp Improvement of the Three-Part Dyadic Split Slope from $7$ to $34/5$,\\
-Full-Axiom Sharpness of $b \le 1$, and the Local-vs.-Global Decoupling Quartet\\
-for Progression-Free Extremal Sequences}
-
-\author{Alexander Stephen Donahue}
-\address{Independent Researcher, Spokane, Washington, USA}
-\email{0\_0@0thernes.art}
-\urladdr{https://orcid.org/0009-0006-8168-9648}
-
-\date{December 15, 2026}
-
-\subjclass[2020]{Primary 11B25; Secondary 05D10, 90C05, 68V20}
-\keywords{Erd\H{o}s Problem \#142, three-part dyadic splits, linear-programming duality, subadditive extremal sequences, prefix poisoning, Lean 4 formalization}
-
+\newcommand{\weight}{w}
+\raggedbottom
+\emergencystretch=1em
 \begin{document}
-
-\begin{abstract}
-We resolve Anomalies~\#05, \#14, and~\#25 of the High-Strangeness Frontier of Erd\H{o}s
-Problem~\#142 in a standalone, zero-Mathlib Lean~4.35.0 formalization (\texttt{SplitDecoupling}),
-tightening the universal dyadic split telescoping bound and certifying four structural
-local-vs.-global decoupling obstructions:
-\begin{enumerate}
-  \item \textbf{Exact Sharp Improvement of the Dyadic Split Charge Slope ($34/5 = 6.8 < 7$; Theorem~\ref{thm:charge34}):}
-  In the \texttt{three\_part\_splits} framework (\texttt{BlockSeven.lean}, \texttt{Pair.lean}),
-  one already knows the pairwise cut cap $l \le 4/5$ alongside $0 \le d < 2$, $c \le 1$,
-  $(2 - d)c \le b + 2d$, and $l \le b + d$. By an explicit two-regime rational LP duality
-  certificate splitting at $d = 3/5$, we lower the universal telescoping slope from $7$ to the
-  \textbf{exact sharp optimum $34/5 = 6.8$}:
-  \[
-    l \;\le\; 2(b - c) + \frac{34}{5}\cdot \frac{2d}{4 - d}
-    \qquad\Longrightarrow\qquad
-    \sum_{j=0}^{N} L_j \;\le\; \frac{9}{5} + \frac{34}{5}\,\Delta
-  \]
-  (\id{charge_bound_34_5}, \id{dyadic_split_telescoping_34_5}). Moreover, equality holds at the
-  exact vertex $(d, b, c, l) = (3/5, 1/5, 1, 4/5)$ (refuting any slope $C < 34/5$;
-  \id{charge_slope_34_5_is_sharp}) and at $(0, 4/5, 2/5, 4/5)$ (refuting any telescoping
-  coefficient $A < 2$; \id{charge_coeff_2_is_sharp}).
-
-  \item \textbf{Full-Axiom Sharpness of the Endpoint Allowance $b \le 1$ (Theorem~\ref{thm:bsharp}):}
-  For every integer scale $M \ge 1$, the periodic block function
-  $r_M(n) = 2M\lfloor n/(3M)\rfloor + \min(2M, n \bmod 3M)$ satisfies \emph{every} axiom of
-  \texttt{three\_part\_splits}---positivity, monotonicity, subadditivity, full tight gluing
-  $r_M(b) + r_M(c) \le r_M(a + b + c)$ whenever $b, c \le a + 1$, and strict $4/3$ doubling
-  ($4 r_M(n) \le 3 r_M(2n)$, strictly stronger than $160/137$)---with zero doubling loss at
-  $m = 3M$, yet saturates the three-part allowance $r_M(2M) + r_M(2M) + r_M(2M) = 2 r_M(3M) + r_M(3M)$,
-  proving $b \le 1$ is 100\% sharp under the full axiom system (\id{b_le_1_sharpness_countermodel}).
-
-  \item \textbf{Complete Local-vs.-Global Decoupling Quartet (Theorems~\ref{thm:quartet} and~\ref{thm:ramp}):}
-  We exhaustively kernel-certify: (i) \emph{Triangular-Weight Decoupling} at $k=3, n=9$:
-  the $4$-set $\{0,1,3,4\}$ achieves odd triangular weight $52$, strictly beating every
-  $5$-element $3$-AP-free subset (max $47$ on $\{0,1,3,7,8\}$; \id{triangular_weight_decoupling_n9});
-  (ii) \emph{Prefix Poisoning} at $k=9, N=17 \to 26$: the unique max $16$-element prefix
-  $\{1,\dots,17\}\setminus\{9\}$ (\id{k9_N17_unique_max}) has maximum extension $22$ onto
-  $\{1,\dots,26\}$, strictly beaten by the fresh $23$-element set $\{1,\dots,26\}\setminus\{4,11,18\}$
-  (\id{prefix_poisoning_k9_17_to_26});
-  (iii) \emph{Submultiplicativity Failure and Affine $L$-Cut Bounce}: $r_3(9) = 5 > 4 = r_3(3)^2$,
-  $5/9 < 4/7$, and $40(5/9) + 4/9 = 68/3 < 24$ (\id{submultiplicativity_and_lp_nonmonotonicity}); and
-  (iv) \emph{Upgraded Strong-Doubling Subadditive Ramp}: for every $M \ge 2$,
-  $\mathrm{ramp}_2(M, x) = \min(x, 1 + (1 - 1/(2M))x)$ is monotone, subadditive, obeys
-  $\mathrm{ramp}_2(M, 2x) \ge (2 - 1/M)\,\mathrm{ramp}_2(M, x)$ everywhere, yet drops its
-  doubling ratio from $2$ to $2 - 1/(2M) < 2$ (\id{strong_doubling_ramp_and_curvature}).
-\end{enumerate}
-
-\noindent\textbf{Status notice.} Preprint (not peer reviewed). Erd\H{o}s Problem~\#142 remains
-\emph{open}; this work tightens exact dyadic-split inequalities and certifies structural obstructions
-to local greedy, weighted, and subadditive-only proof strategies.
-\end{abstract}
-
+\title{Sharp linear charges for dyadic splits\\and finite progression-free examples}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small \href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{20 December 2026}
 \maketitle
+\begin{abstract}
+A scalar recurrence for dyadic split losses with cap $4/5$ admits
+a linear potential of coefficient $2$ and charge slope $34/5$.
+Two rational points force both constants within the linear family.
+We state the initial and terminal conditions of the block bound
+and give a periodic model attaining the endpoint allowance.
+Finite examples separate cardinality from weight, an optimal prefix
+from an optimal extension, and product bounds from actual extremal
+sizes. A rational example separates strong doubling from monotonicity
+of the doubling ratio. We specify which conclusions the Lean library
+proves and how the finite computations can be repeated.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 05D10. Secondary 11B25, 68V15.
 
-\section{Exact Sharp Dyadic Split Slope $34/5 = 6.8 < 7$}
+\section{Introduction and preliminaries}
+Write $r_k(n)$ for the largest cardinality of a subset of $n$ consecutive
+integers containing no arithmetic progression of length $k$ with positive
+common difference. In studying the growth of $r_k$, one can compare the
+sum of the optima on adjacent pieces with the optimum on their union.
+We examine the resulting scalar method and some limits of inference
+from small intervals. The scalar part takes its hypotheses as input.
+No asymptotic equivalent for Erd\H{o}s problem 142 is asserted.
 
-In \texttt{three\_part\_splits}, cutting an interval $[0, x+y)$ in the $j$-th dyadic shell
-$[2^j, 2^{j+1}]$ incurs worst-case relative tearing loss
-$L_j = \max_{2^j \le x+y \le 2^{j+1}} \bigl((r_k(x)+r_k(y))/r_k(x+y) - 1\bigr)$, controlled by
-the normalized three-part endpoint allowance $b_j \in [0, 1]$ and the doubling defect
-$d_j = 2 - r_k(2^{j+1})/r_k(2^j) \in [0, 2)$. The previous scalar charging theorem
-(\texttt{BlockSeven.lean}) used only the trivial cap $l \le 1$, yielding the sharp linear bound
-$l \le 2(b - c) + 7 \cdot \frac{2d}{4-d}$ and telescoping bound $\sum L_j \le \frac{9}{5} + 7\Delta$.
-
-However, \texttt{Pair.lean} already establishes $l \le 4/5$ unconditionally for all $k \ge 3$.
-Incorporating this existing pairwise bound strictly improves the universal telescoping slope:
-
-\begin{theorem}[Sharp Two-Regime Charge Bound and Exact Tightness]
-\label{thm:charge34}
-For all $d, b, c, l \in \Q$ (\id{charge_bound_34_5}, \id{charge_slope_34_5_is_sharp},
-\id{charge_coeff_2_is_sharp}) with $0 \le d < 2$, $c \le 1$, $(2 - d)c \le b + 2d$, $l \le 4/5$,
-and $l \le b + d$:
-\begin{equation}
-  l \;\le\; 2(b - c) + \frac{34}{5}\cdot \frac{2d}{4 - d}.
-  \label{eq:charge34}
+Let $\N$ include zero. For $0\le d<2$ put $\weight(d)=2d/(4-d)$.
+Call $(d,b,c,\ell)\in\Q^4$ admissible when
+\begin{equation}\label{adm}
+0\le d<2,\quad c\le1,\quad (2-d)c\le b+2d,\quad
+\ell\le4/5,\quad \ell\le b+d.
 \end{equation}
-Both constants $(2, 34/5)$ are individually sharp:
-\begin{itemize}
-  \item At $(d, b, c, l) = (3/5, 1/5, 1, 4/5)$, all hypotheses hold and~\eqref{eq:charge34} is an
-        exact equality ($4/5 = -8/5 + (34/5)(6/17)$), so no slope $C < 34/5$ is valid.
-  \item At $(d, b, c, l) = (0, 4/5, 2/5, 4/5)$, all hypotheses hold and any coefficient $A < 2$
-        on $(b - c)$ fails.
-\end{itemize}
-\end{theorem}
+Here $b,c$ are consecutive states, $d$ is a defect and $\ell$ is a loss.
+The one-step assertion imposes no further sign constraints.
 
-\begin{proof}[Proof structure (exact two-regime duality)]
-Clearing the positive denominator $4 - d$, we prove
-$(2(b - c) - l)(4 - d) + \frac{68}{5} d \ge 0$ in two regimes separated at $d = 3/5$:
-\begin{itemize}
-  \item \textbf{Regime 1 ($0 \le d \le 3/5$):} Combine the constraints with weights
-        $(2, 2 - 2d, d)$ to obtain $(2(b - c) - l)(2 - d) + d(\frac{34}{5} - 2d) \ge 0$, multiply
-        by $4 - d > 0$, and add the exact nonnegative cubic slack
-        $\frac{68}{5} d(2 - d) - d(\frac{34}{5} - 2d)(4 - d) = 2 d^2(\frac{3}{5} - d) \ge 0$.
-  \item \textbf{Regime 2 ($3/5 < d < 2$):} Combine $(b + 2d - (2-d)c) + (b + d - l) + d(1 - c) \ge 0$
-        to get $(2(b - c) - l) + 4d \ge 0$, multiply by $4 - d > 0$, and add the exact nonnegative
-        slack $\frac{68}{5} d - 4d(4 - d) = 4d(d - \frac{3}{5}) > 0$.
-\end{itemize}
-Combining Theorem~\ref{thm:charge34} with the first-shell bound
-$2c \le 1 + 6 \cdot \frac{2d}{4 - d} \le 1 + \frac{34}{5}\cdot \frac{2d}{4-d}$ (\id{first_shell_bound})
-and summing over $N$ shells yields the universal telescoping bound
-$\sum_{j=0}^{N} L_j \le \frac{9}{5} + \frac{34}{5}\bigl(\Delta_0 + \sum_{j=0}^{N-1} \frac{2d_j}{4-d_j}\bigr)$
-(\id{dyadic_split_telescoping_34_5}).
+\section{The linear potential}
+\begin{theorem}\label{linear}
+Every admissible quadruple satisfies
+\[
+\ell\le 2(b-c)+\tfrac{34}5\weight(d).
+\]
+If $\ell\le A(b-c)+C\weight(d)$ holds on this domain, then
+$A\ge2$ and $C\ge34/5$.
+\end{theorem}
+\begin{proof}
+Put $X=2(b-c)-\ell$, $U=b+2d-(2-d)c$, $V=b+d-\ell$ and
+$W=4/5-\ell$. For $0\le d\le3/5$ we have
+\[
+ (2-d)X+d(34/5-2d)=2U+(2-2d)V+dW\ge0.
+\]
+Multiply by $4-d$ and add the nonnegative quantity
+\[
+ \tfrac{68}{5}d(2-d)-d(34/5-2d)(4-d)=2d^2(3/5-d).
+\]
+Dividing by $2-d>0$ yields $(4-d)X+(68/5)d\ge0$.
+For $3/5<d<2$ use $X+4d=U+V+d(1-c)\ge0$.
+Multiply by $4-d$ and add $4d(d-3/5)$ to obtain the same conclusion.
+Division by $4-d>0$ gives the desired inequality.
+
+At $(0,4/5,2/5,4/5)$, condition \eqref{adm} holds and the proposed
+linear bound forces $4/5\le2A/5$. At $(3/5,1/5,1,4/5)$, also admissible,
+we obtain $4/5\le-4A/5+6C/17$. Hence $C\ge34/5$.
 \end{proof}
 
-\section{Full-Axiom Sharpness of $b \le 1$}
+\begin{prop}\label{block}
+Let $N\in\N$, let $L,b,d$ be rational sequences and let $\Delta_0\in\Q$.
+Assume $0\le b_j\le1$ and $L_j\le4/5$ for $j\le N$,
+that $(d_j,b_j,b_{j+1},L_j)$ is admissible for $j<N$, and that
+$2b_0\le1+(34/5)\Delta_0$. Then
+\[
+ \sum_{j=0}^{N}L_j\le\frac95+
+ \frac{34}5\left(\Delta_0+\sum_{j<N}\weight(d_j)\right).
+\]
+\end{prop}
+\begin{proof}
+Sum Theorem~\ref{linear} over $j<N$. The state terms contribute
+$2b_0-2b_N$. Use the initial inequality and $b_N\ge0$, then add
+$L_N\le4/5$. This also covers $N=0$.
+\end{proof}
 
-Can the slope $34/5$ be improved further by tightening the cap $b \le 1$ (\texttt{Three.cap})
-from the structural axioms of \texttt{three\_part\_splits} alone? We prove the answer is
-\emph{no} by exhibiting an exact periodic integer family saturating every axiom simultaneously.
+There are $N+1$ losses and $N$ charges in Proposition~\ref{block}.
+Sharpness in Theorem~\ref{linear} concerns one step.
+For states in $[0,1]$, replacing $A(b-c)$ by $\Phi(b)-\Phi(c)$
+allows slope $169/25$ at the same cap \cite{four}. Another certificate
+uses slope $337/50$ at cap $31/40$ \cite{three}, which excludes the
+second witness above. Both companion block estimates charge every
+loss. Applying such an estimate to actual intervals with a logarithmic
+density drop requires additional comparisons, as in \cite{bridge}.
 
-\begin{theorem}[Full-Axiom Sharpness of $b \le 1$]
-\label{thm:bsharp}
-For every integer $M \ge 1$ (\id{b_le_1_sharpness_countermodel}), define
-$r_M(n) = 2M\lfloor n/(3M)\rfloor + \min(2M,\, n \bmod 3M)$. Then:
-\begin{enumerate}
-  \item $r_M(0) = 0$, $r_M(n) > 0$ for all $n \ge 1$, and $2n \le 3 r_M(n) \le 2n + 2M$ with $r_M(n) \le n$.
-  \item $r_M$ is monotone, subadditive ($r_M(a+b) \le r_M(a) + r_M(b)$), obeys full tight gluing
-        ($b \le a + 1 \land c \le a + 1 \implies r_M(b) + r_M(c) \le r_M(a + b + c)$), and obeys
-        strict $4/3$ doubling ($4 r_M(n) \le 3 r_M(2n)$, implying $160 r_M(n) \le 137 r_M(2n)$).
-  \item At scale $m = 3M$, $r_M(m) = 2M$, $r_M(2m) = 2 r_M(m)$ (zero doubling loss $d = 0$), and
-        the symmetric three-part partition $2m = 2M + 2M + 2M$ satisfies
-        $r_M(2M) + r_M(2M) + r_M(2M) = 2 r_M(m) + r_M(m)$, forcing $b = \mathrm{budget}(m)/r_M(m) = 1$.
-\end{enumerate}
-\end{theorem}
+\section{A periodic endpoint example}
+\begin{prop}
+Let $M\ge1$ be an integer and put
+\[
+ r(n)=2M\lfloor n/(3M)\rfloor+\min(2M,n\bmod 3M),\qquad n\in\N.
+\]
+Then $r(0)=0$, $r(n)>0$ for $n>0$, and $r$ is nondecreasing and
+subadditive. We have $4r(n)\le3r(2n)$ and
+\[
+ r(b)+r(c)\le r(a+b+c)\qquad(a,b,c\in\N,\ b,c\le a+1).
+\]
+For $m=3M$, we have $r(2m)=2r(m)$ and
+$(3r(2M)-2r(m))/r(m)=1$.
+\end{prop}
+\begin{proof}
+The function counts ones in prefixes of the periodic word with
+$2M$ ones followed by $M$ zeros. Any block of length $3Mq+s$,
+$0\le s<3M$, contains $2Mq$ ones in its first $3Mq$ positions
+and at most $\min(s,2M)$ in the rest. Applying this to a block
+starting after a given prefix proves subadditivity.
+The other basic properties follow from the word. The remainder formula
+gives $2n\le3r(n)\le2n+2M$ and $r(n)\le n$, so
+$3r(2n)\ge4n\ge4r(n)$.
 
-\section{The Local-vs.-Global Decoupling Quartet}
+If $a\ge2M$, the linear estimates give
+$3(r(b)+r(c))\le2(b+c)+4M\le2(a+b+c)\le3r(a+b+c)$.
+Otherwise $b,c\le2M$. Set $s=b+c$, so $r(b)+r(c)=s$.
+For $s\le2M$, monotonicity suffices. For $s>2M$, the bound
+$s\le2a+2$ gives $a\ge M$. Hence $a+s\ge3M$ and
+$r(a+s)\ge\min(4M,a+s-M)\ge s$.
+Finally $r(2M)=r(3M)=2M$ and $r(6M)=4M$.
+\end{proof}
 
-Using depth-$\le 10$ binary-splitting kernel verifiers (\id{allBits}) with zero recursion blowup
-and zero \texttt{native\_decide}, \texttt{SplitDecoupling/DecouplingQuartet.lean} certifies four
-decoupling phenomena from Anomalies~\#05 and~\#25:
+The three equal pieces of length $2M$ have total length $2m$.
+Thus these structural assumptions alone permit a normalized
+three-piece excess of one at zero doubling loss. No realization of
+$r$ by progression-free sets is required.
 
-\begin{theorem}[Exhaustive Finite Decoupling Trio]
-\label{thm:quartet}
-The following three finite obstructions hold unconditionally
-(\id{triangular_weight_decoupling_n9}, \id{prefix_poisoning_k9_17_to_26},
-\id{submultiplicativity_and_lp_nonmonotonicity}):
-\begin{enumerate}
-  \item \textbf{Triangular-Weight Decoupling ($k=3, n=9$):} Under the odd triangular weights
-        $w(i) = 2(9 - i) - 1$ on $\{0,\dots,8\}$, $r_3(9) = 5$ (attained by $\{0,1,3,7,8\}$),
-        yet the non-extremal $4$-element $3$-AP-free set $\{0,1,3,4\}$ has weight \textbf{$52$},
-        strictly exceeding the maximum weight \textbf{$47$} over all $5$-element $3$-AP-free sets.
-  \item \textbf{Prefix Poisoning ($k=9, N=17 \to 26$):} On $\{1,\dots,17\}$, the unique
-        maximum $9$-AP-free set is $B_{17} = \{1,\dots,17\} \setminus \{9\}$ of size $16$
-        (\id{k9_N17_unique_max}). Across all $512$ extensions of $B_{17}$ onto $\{1,\dots,26\}$,
-        every $9$-AP-free extension has cardinality at most \textbf{$22$}, strictly beaten by the
-        fresh global set $\{1,\dots,26\}\setminus\{4,11,18\}$ of cardinality \textbf{$23$}.
-  \item \textbf{Submultiplicativity Failure and Affine $L$-Cut Bounce:}
-        $r_3(3)=2$, $r_3(7)=4$, $r_3(9)=5$, giving $r_3(9) = 5 > 4 = r_3(3)^2$, density inversion
-        $5/9 < 4/7$, and the $N=40$ affine $L$-cut bounce $40(5/9) + 4/9 = 68/3 < 24$.
-\end{enumerate}
-\end{theorem}
-
-\begin{theorem}[Strong-Doubling Subadditive Ramp]
-\label{thm:ramp}
-For every $M \ge 2$ (\id{strong_doubling_ramp_and_curvature}, \id{r3_small_exact_and_curvature}),
-$\mathrm{ramp}_2(M, x) = \min\bigl(x,\; 1 + (1 - \frac{1}{2M})x\bigr)$
-vanishes at $0$, is monotone and subadditive on $[0, \infty)$, satisfies the universal strong
-doubling inequality $\mathrm{ramp}_2(M, 2x) \ge (2 - \frac{1}{M})\,\mathrm{ramp}_2(M, x)$ for
-all $x \ge 0$, and yet changes doubling ratio strictly from
-$\mathrm{ramp}_2(M, 2M)/\mathrm{ramp}_2(M, M) = 2$ to
-$\mathrm{ramp}_2(M, 4M)/\mathrm{ramp}_2(M, 2M) = 2 - \frac{1}{2M} < 2$.
-In addition, exhaustive verification certifies $r_3(4)=3, r_3(5)=4, r_3(8)=4, r_3(10)=5$.
-\end{theorem}
-
-\section{Verification Boundaries and Reproducibility}
-
-All $14$ flagship theorems in \texttt{SplitDecoupling} compile cleanly in standalone Lean~4.35.0
-(\texttt{-DautoImplicit=false}, \texttt{-DwarningAsError=true}) with zero \texttt{sorry}, zero
-\texttt{native\_decide}, and axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}
-(with $3$ exhaustive Boolean-bridge theorems using zero \texttt{Classical.choice}). Independent
-verification passes \texttt{leanchecker --fresh SplitDecoupling}, \texttt{leanexport} $\to$
-\texttt{nanoda\_bin 0.4.19}, a live negative tamper test rejecting $\mathrm{triWeight}(9, 27) = 47$,
-and an independent Python oracle (\texttt{scripts/verify\_split\_decoupling\_oracle.py}).
-
-\begin{table}[htbp]
-\centering
-\caption{Verification boundaries for \texttt{SplitDecoupling}.}
-\label{tab:bounds11}
-\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
+\section{Finite obstructions and a rational ramp}
+\subsection{Weight and cardinality}
+On $\{0,\ldots,8\}$ give point $i$ weight $17-2i$.
+The 3-progression-free set $\{0,1,3,4\}$ has weight $52$.
+The largest possible cardinality is five. At cardinality five
+the maximum weight is $47$, attained by $\{0,1,3,7,8\}$.
+For completeness, the following is a finite proof by enumeration.
+For each indicated $n$, iterate $m=0,\ldots,2^n-1$ and let $S$
+consist of the positions of the set bits, starting at bit zero.
+Discard $m$ if some $i<j$ in $S$ has $2j-i\in S$.
+This test removes exactly the masks containing a nonconstant
+three-term progression. Maximizing over the remaining masks gives
+the following table, with one attaining mask in each column.
+\[
+\begin{array}{lrrrrrrr}
 \toprule
-Claim & Machine Witness & Trust Boundary \\
+n&3&4&5&7&8&9&10\\
 \midrule
-Improved charge slope $34/5 < 7$ + exact sharpness + telescoping & \id{charge_bound_34_5}--\id{dyadic_split_telescoping_34_5} & Lean~4 + \texttt{nanoda\_bin} \\
-Full-axiom \id{mono+sub+glue_tight} sharpness of $b \le 1$ ($\forall M \ge 1$) & \id{b_le_1_sharpness_countermodel} & Lean~4 + \texttt{nanoda\_bin} \\
-Triangular weight ($52 > 47$), prefix poisoning ($22 < 23$), bounce & \id{triangular_weight_decoupling_n9}--\id{submultiplicativity_and_lp_nonmonotonicity} & Lean~4 + \texttt{nanoda\_bin} \\
-Strong-doubling subadditive ramp & \id{strong_doubling_ramp_and_curvature} & Lean~4 + \texttt{nanoda\_bin} \\
-Independent rational \& brute-force cross-check & \id{verify_split_decoupling_oracle.py} & Independent Python \\
+r_3(n)&2&3&4&4&4&5&5\\
+m&3&11&27&27&27&395&395\\
 \bottomrule
-\end{tabular}
-\end{table}
-\FloatBarrier
+\end{array}
+\]
+For $n=9$, maximize $\sum_{i\in S}(17-2i)$ among survivors of size
+five to obtain the weight claim. The Lean mask proofs in \cite{core}
+verify the finite bounds. In particular $r_3(9)>r_3(3)^2$.
+The further comparison $40(5/9)+4/9=68/3<24$ is arithmetic only.
 
-\section*{Disclosure of AI Assistance and Provenance}
-This preprint was developed with AI-assisted proof engineering and typesetting, with every
-formal theorem independently certified by the Lean~4.35.0 kernel, \texttt{leanchecker --fresh},
-and the Rust kernel \texttt{nanoda\_bin 0.4.19}. Full source and cryptographic checksums are
-archived at \url{https://github.com/0thernes/erdos142-dyadic-split-slope-decoupling}.
+\subsection{Extending a maximum prefix}
+On $[1,17]$ the unique maximum 9-progression-free set omits just 9.
+Indeed a single omission must hit both $[1,9]$ and $[9,17]$.
+Deleting 9 meets every consecutive run of nine and also the only
+nine-term progression of step two.
+
+Preserve that prefix on $[1,26]$. The run $[10,18]$ forces omission
+of 18. The two disjoint progressions of step three starting at 1 and 2
+avoid both 9 and 18. Each forces another omission, giving size at most 22.
+Equality holds after omitting $9,18,25,26$. The gaps contain at most
+eight retained consecutive integers. Every progression of step two
+meets 9 or 18, and those of step three end at 25 or 26.
+Omitting $4,11,18$ gives a set of size 23.
+It has no run of nine, the odd step-two progressions meet 11,
+the even ones meet 4 or 18, and the step-three progressions meet
+4 or 11. Larger steps cannot fit. This gives a lower bound of 23
+without requiring the unrestricted maximum.
+
+\subsection{Strong doubling}
+For rational $M\ge2$ let $s=1-1/(2M)$ and
+$f(x)=\min(x,1+sx)$ for rational $x\ge0$. This function is
+nondecreasing, vanishes at zero and is subadditive since
+$f(x)=sx+\min((1-s)x,1)$ and truncation at one preserves
+subadditivity of nonnegative additive functions.
+Both candidates in $f(2x)$ are at least $2sx$, so
+$f(2x)\ge(2-1/M)f(x)$. Nevertheless $f(M)=M$, $f(2M)=2M$
+and $f(4M)=4M-1$, so the doubling ratio drops from two
+to $2-1/(2M)$.
+
+\section{Formal verification and scope}
+The Lean 4.35.0 library \cite{core} uses no Mathlib.
+In \id{ImprovedCharge.lean}, \id{charge_bound_34_5} and the two
+sharpness witnesses supply Theorem~\ref{linear}. The general
+two-coefficient deduction is given above.
+The declarations \id{dyadic_split_telescoping_34_5} and
+\id{b_le_1_sharpness_countermodel} give the block bound and the integer
+identities. The normalized quotient follows by division by $2M>0$.
+
+In \id{DecouplingQuartet.lean}, the mask checks use a verified
+enumeration of a binary interval. For the prefix problem Lean proves
+the upper bound 22 and the competing size 23. Attainment of 22
+is shown above and by the Python enumeration. The ramp theorem
+uses rational arguments. Run \id{lake build} and
+\id{lake env leanchecker --fresh SplitDecoupling} from the project root.
+The two challenge templates cover selected statements only.
+This AI-assisted preprint has not undergone independent peer review
+and makes no claim of priority.
 
 \begin{thebibliography}{9}
-\bibitem{Behrend1946}
-F.~A.~Behrend, \emph{On sets of integers which contain no three terms in arithmetical progression},
-Proc.\ Nat.\ Acad.\ Sci.\ U.S.A.\ \textbf{32} (1946), 331--332.
-\bibitem{Fekete1923}
-M.~Fekete, \emph{\"Uber die Verteilung der Wurzeln bei gewissen algebraischen Gleichungen mit
-ganzzahligen Koeffizienten}, Math.\ Z.\ \textbf{17} (1923), 228--249.
+\bibitem{core} A. S. Donahue,
+\href{https://github.com/0thernes/erdos142-dyadic-split-slope-decoupling/tree/a7e19b96130ed6c237fb983cfe83fca7e8653739}{SplitDecoupling},
+Lean sources and finite checks, revision \id{a7e19b9} (2026).
+\bibitem{four} A. S. Donahue,
+\href{https://github.com/0thernes/erdos142-nonlinear-split-sa3/blob/f2afb1890ab93bf1f2d412b43b2ccac43d36e3ed/NonlinearSplitSA3/NonlinearSplit169_25.lean}{Four-piece potential},
+\id{nonlinear_telescoping_169_25} (2026).
+\bibitem{three} A. S. Donahue,
+\href{https://github.com/0thernes/erdos142-universal-cut-split-sa3/blob/f267d5778b378dc10f18eca9d1e214e062be088c/CutSplitSA3/DyadicSlopeAndTightness.lean}{Three-piece potential},
+\id{nonlinear_telescoping_337_50} (2026).
+\bibitem{bridge} A. S. Donahue,
+\href{https://github.com/0thernes/erdos142-universal-cut-split-sa3/blob/f267d5778b378dc10f18eca9d1e214e062be088c/interval/IntervalBridge.lean}{Application to interval maxima},
+\id{IntervalBridge.interval} (2026).
 \end{thebibliography}
-
 \end{document}

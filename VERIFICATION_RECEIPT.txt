@@ -1,6 +1,9 @@
+Historical run only. Two machine paths have been redacted.
+The Rust output records a pretty-printer error. See REPLICATION.md for the current tests.
+
 === MULTI-KERNEL VERIFICATION RECEIPT: SplitDecoupling ===
-Package: L:\Erdos 142\04_Research_Campaigns\10_HighStrangeness_Frontier\11_dyadic_split_slope_and_decoupling
-Toolchain: Lean 4.35.0 (C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin)
+Package: SplitDecoupling
+Toolchain: Lean 4.35.0
 [PASS] VerifyAxioms (-DwarningAsError=true): exit=0 (0.86s)
 'SplitDecoupling.ImprovedCharge.charge_bound_34_5' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SplitDecoupling.ImprovedCharge.charge_slope_34_5_is_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
